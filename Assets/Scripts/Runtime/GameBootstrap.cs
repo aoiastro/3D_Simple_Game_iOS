@@ -33,7 +33,7 @@ namespace SimpleGame
             var ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
             ground.name = "Walkable Terrain";
             ground.transform.localScale = new Vector3(8f, 1f, 8f);
-            ground.GetComponent<Renderer>().material.color = new Color(0.29f, 0.46f, 0.31f);
+            ground.GetComponent<Renderer>().material = new Material(Shader.Find("Unlit/Color")) { color = new Color(0.29f, 0.46f, 0.31f) };
 
             for (var i = 0; i < 18; i++)
             {
@@ -41,7 +41,7 @@ namespace SimpleGame
                 rock.name = "Terrain Block";
                 rock.transform.position = new Vector3(Mathf.Sin(i * 2.1f) * 18f, 0.35f, Mathf.Cos(i * 1.7f) * 18f);
                 rock.transform.localScale = new Vector3(2.5f, 0.7f, 2.5f);
-                rock.GetComponent<Renderer>().material.color = new Color(0.43f, 0.42f, 0.37f);
+                rock.GetComponent<Renderer>().material = new Material(Shader.Find("Unlit/Color")) { color = new Color(0.43f, 0.42f, 0.37f) };
             }
 
             var light = new GameObject("Sun").AddComponent<Light>();
@@ -55,7 +55,7 @@ namespace SimpleGame
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player";
             player.transform.position = new Vector3(0f, 1.2f, 0f);
-            player.GetComponent<Renderer>().material.color = new Color(0.16f, 0.38f, 0.74f);
+            player.GetComponent<Renderer>().material = new Material(Shader.Find("Unlit/Color")) { color = new Color(0.16f, 0.38f, 0.74f) };
             var primitiveCollider = player.GetComponent<Collider>();
             primitiveCollider.enabled = false;
             Destroy(primitiveCollider);
